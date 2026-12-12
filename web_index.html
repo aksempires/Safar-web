@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Safar – Car Rentals &amp; Taxi | Vindhya's Premier Cab Service | AKS Empire</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              dark: '#003e63',
+              primary: '#005b8f',
+              light: '#0d8abc',
+              sky: '#1ca2d8',
+              soft: '#e8f5fc',
+              tint: '#f0f8fd',
+            },
+            cta: {
+              orange: '#f37021',
+              hover: '#dc5f14',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hero-ocean {
+      background: linear-gradient(135deg, #003a5c 0%, #005b8f 48%, #0077a8 100%);
+      position: relative;
+    }
+    .hero-ocean::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.22) 0%, transparent 22%),
+        radial-gradient(circle at 88% 15%, rgba(254, 240, 138, 0.20) 0%, transparent 20%),
+        radial-gradient(circle at 50% 90%, rgba(28, 162, 216, 0.25) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Left: Brand Logo + 6 Years Badge -->
+      <button type="button" id="nav-brand-home" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-ocean-soft border border-sky-200 flex items-center justify-center p-1.5 shrink-0 shadow-sm group-hover:scale-105 transition">
+          <!-- Official Safar S-Road SVG Logo -->
+          <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Safar Logo">
+            <path d="M18 56 C46 54 52 38 32 32 C12 26 16 14 40 12" stroke="#0b2545" stroke-width="11" stroke-linecap="round"/>
+            <path d="M18 56 C46 54 52 38 32 32 C12 26 16 14 40 12" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <path d="M26 30 L31 25 H41 L46 30 H48 V34 H24 V30 Z" fill="#0b2545" stroke="#ffffff" stroke-width="1.2"/>
+            <circle cx="29" cy="34" r="2.3" fill="#ffffff" stroke="#0b2545" stroke-width="1.2"/>
+            <circle cx="43" cy="34" r="2.3" fill="#ffffff" stroke="#0b2545" stroke-width="1.2"/>
+            <path d="M47 4 C42.6 4 39 7.6 39 12 C39 17.5 47 25 47 25 C47 25 55 17.5 55 12 C55 7.6 51.4 4 47 4 Z" fill="#0b2545"/>
+            <circle cx="47" cy="12" r="3" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-ocean-primary leading-none">SAFAR</span>
+            <span class="bg-gradient-to-r from-amber-400 to-cta-orange text-white text-[9px] sm:text-[10px] font-black uppercase px-2 py-0.5 rounded-full shadow-sm">6 YEARS</span>
+          </div>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 tracking-wide mt-0.5">Car Rentals &amp; Taxi • AKS Empire</span>
+        </div>
+      </button>
+
+      <!-- Right: Call Expert, Lang Toggle, My Bookings, Wedding/VIP -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <a href="tel:+919630115035"
+          class="hidden md:inline-flex items-center gap-2 bg-ocean-light hover:bg-ocean-primary text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm transition">
+          <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-extrabold">24×7</span>
+          <span>+91 9630115035</span>
+        </a>
+
+        <button type="button" id="btn-wedding-nav"
+          class="hidden lg:inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold px-3.5 py-2 rounded-full transition">
+          <span>💍</span>
+          <span id="nav-wedding-text">Book Wedding / VIP</span>
+        </button>
+
+        <button type="button" id="btn-open-bookings"
+          class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-full transition">
+          <svg class="w-4 h-4 text-ocean-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+          <span id="nav-bookings-text" class="hidden sm:inline">My Bookings</span>
+        </button>
+
+        <button type="button" id="btn-lang-toggle"
+          class="inline-flex items-center justify-center bg-ocean-soft hover:bg-sky-100 border border-sky-200 text-ocean-primary text-xs font-extrabold px-3 py-2 rounded-full transition">
+          EN / हिं
+        </button>
+
+        <a href="tel:+919630115035" aria-label="Call 24x7 Support"
+          class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-ocean-light text-white shadow-sm">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: FULL HOME WEBSITE ==================== -->
+  <div id="view-home" class="flex-1 flex flex-col">
+
+    <!-- 2. FULL-WIDTH OCEAN-BLUE HERO SECTION -->
+    <section id="booking-hero" class="hero-ocean pt-10 sm:pt-14 pb-24 sm:pb-28 px-4 sm:px-6 overflow-hidden">
+      <!-- Festive String Lights SVG -->
+      <svg class="absolute top-0 left-0 w-full h-24 pointer-events-none opacity-85" viewBox="0 0 1200 96" preserveAspectRatio="none" fill="none">
+        <path d="M-20 14 Q 180 68 380 22 T 780 34 T 1220 20" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none"/>
+        <circle cx="90" cy="36" r="4.5" fill="#fde047"/>
+        <circle cx="210" cy="44" r="5" fill="#fef08a"/>
+        <circle cx="340" cy="28" r="4.5" fill="#fde047"/>
+        <circle cx="490" cy="24" r="5" fill="#fef08a"/>
+        <circle cx="650" cy="36" r="4.5" fill="#fde047"/>
+        <circle cx="810" cy="32" r="5" fill="#fef08a"/>
+        <circle cx="960" cy="24" r="4.5" fill="#fde047"/>
+        <circle cx="1100" cy="26" r="5" fill="#fef08a"/>
+      </svg>
+
+      <div class="max-w-6xl mx-auto relative z-10">
+        <!-- Hero Headline -->
+        <div class="text-center mb-7 sm:mb-9">
+          <span class="inline-block bg-white/15 border border-amber-300/60 text-amber-200 text-[11px] font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+            AKS Lifestyle &amp; Services • Govindgarh, Rewa (M.P.)
+          </span>
+          <h1 id="hero-headline" class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight drop-shadow-sm">
+            CELEBRATING 6 YEARS OF SAFAR
+          </h1>
+          <p id="hero-subline" class="text-sky-100 text-xs sm:text-sm font-bold tracking-widest uppercase mt-2">
+            VINDHYA'S PREMIER INTERCITY, LOCAL &amp; AIRPORT CABS
+          </p>
+        </div>
+
+        <!-- Centered Wide White Booking Card (max-w-5xl) -->
+        <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl border border-white/60 relative pb-10 sm:pb-11">
+          <!-- 4 Horizontal Top Tabs -->
+          <div id="booking-tabs" class="grid grid-cols-4 border-b border-slate-200 bg-slate-50/90 rounded-t-3xl overflow-hidden">
+            <button type="button" data-tab="oneway" id="tab-oneway"
+              class="py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2">
+              ONE WAY
+            </button>
+            <button type="button" data-tab="roundtrip" id="tab-roundtrip"
+              class="py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2">
+              ROUND TRIP
+            </button>
+            <button type="button" data-tab="local" id="tab-local"
+              class="py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2">
+              LOCAL
+            </button>
+            <button type="button" data-tab="airport" id="tab-airport"
+              class="py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2">
+              AIRPORT
+            </button>
+          </div>
+
+          <!-- Dynamic Horizontal Multi-Column Form Container -->
+          <div id="booking-form-fields" class="p-4 sm:p-6"></div>
+
+          <!-- Overhanging Centered Orange EXPLORE CABS Button -->
+          <div class="absolute left-1/2 -translate-x-1/2 -bottom-6 w-full max-w-xs px-4">
+            <button type="button" id="btn-explore-cabs"
+              class="w-full bg-cta-orange hover:bg-cta-hover active:scale-[0.99] text-white font-black text-sm sm:text-base tracking-wider uppercase py-3.5 sm:py-4 rounded-xl shadow-xl shadow-orange-500/35 transition">
+              EXPLORE CABS
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FLOATING TRUST & RATINGS BAR -->
+    <section class="max-w-5xl mx-auto w-full px-4 sm:px-6 -mt-8 relative z-20">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200/80 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+        <div class="flex items-center justify-center gap-3 pt-1 sm:pt-0">
+          <div class="w-11 h-11 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-500 font-black text-lg shrink-0">G</div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm font-black text-slate-900">Google 4.9★</span>
+              <span class="text-amber-400 text-xs">★★★★★</span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium">2,500+ Vindhya Reviews</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 pt-3 sm:pt-0 sm:pl-4">
+          <div class="w-11 h-11 rounded-full bg-ocean-soft border border-sky-200 flex items-center justify-center text-ocean-primary font-black text-sm shrink-0">6+ YR</div>
+          <div>
+            <div class="text-sm font-black text-slate-900">6+ Years Trusted Service</div>
+            <p class="text-xs text-slate-500 font-medium">AKS Lifestyle &amp; Services • AKS Empire</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 pt-3 sm:pt-0 sm:pl-4">
+          <div class="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-sm font-black text-slate-900">24×7 Local &amp; Highway Support</div>
+            <p class="text-xs text-slate-500 font-medium">Instant WhatsApp &amp; Phone Desk</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3 PROMO BANNER CARDS -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1: Book Now at Zero Cost -->
+        <button type="button" data-promo-action="oneway"
+          class="text-left rounded-2xl bg-gradient-to-br from-[#005b8f] via-[#0d8abc] to-[#1ca2d8] p-5 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition relative overflow-hidden flex flex-col justify-between min-h-[168px]">
+          <div class="relative z-10">
+            <span class="inline-block bg-white/20 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">ZERO ADVANCE</span>
+            <h3 class="text-xl font-black mt-2 leading-tight">Book Now<br/>at zero cost</h3>
+            <p class="text-xs text-sky-100 mt-1">Reserve your One-Way or Round-Trip cab at ₹0 &amp; pay driver directly.</p>
+          </div>
+          <div class="mt-3 flex items-center justify-between relative z-10">
+            <span class="text-xs font-extrabold underline underline-offset-2">Explore One-Way →</span>
+            <svg viewBox="0 0 100 44" class="w-24 h-auto drop-shadow">
+              <path d="M8 32 L16 16 Q21 10 35 10 L67 10 Q78 10 85 18 L94 22 Q98 24 98 31 L98 34 L8 34 Z" fill="#ffffff"/>
+              <path d="M23 18 L29 13 L65 13 L73 18 Z" fill="#0f172a"/>
+              <circle cx="25" cy="34" r="6.5" fill="#0f172a"/><circle cx="25" cy="34" r="2.8" fill="#cbd5e1"/>
+              <circle cx="79" cy="34" r="6.5" fill="#0f172a"/><circle cx="79" cy="34" r="2.8" fill="#cbd5e1"/>
+            </svg>
+          </div>
+        </button>
+
+        <!-- Card 2: Darshan & Tour Packages -->
+        <button type="button" id="btn-open-darshan"
+          class="text-left rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-cta-orange p-5 text-white shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition relative overflow-hidden flex flex-col justify-between min-h-[168px]">
+          <div class="absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/15"></div>
+          <div class="relative z-10">
+            <span class="inline-block bg-slate-900/30 text-amber-100 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">🛕 SPIRITUAL TRIPS</span>
+            <h3 class="text-xl font-black mt-2 leading-tight">DARSHAN &amp; TOUR PACKAGES</h3>
+            <p class="text-xs text-amber-50 mt-1">Maihar Devi, Chitrakoot, Prayagraj Sangam, Kashi Vishwanath &amp; Ayodhya.</p>
+          </div>
+          <div class="mt-3 flex items-center justify-between relative z-10">
+            <span class="bg-white text-cta-orange text-xs font-extrabold px-3 py-1.5 rounded-lg shadow-sm">View Packages →</span>
+            <span class="text-xs font-bold text-amber-100">From ₹2,685</span>
+          </div>
+        </button>
+
+        <!-- Card 3: Free Cancellations + Promo Codes -->
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-5 text-white shadow-lg hover:shadow-xl transition relative overflow-hidden flex flex-col justify-between min-h-[168px]">
+          <div class="relative z-10">
+            <span class="inline-block bg-white/20 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">ZERO WORRY BOOKING</span>
+            <h3 class="text-xl font-black mt-2 leading-tight">Free Cancellations</h3>
+            <p class="text-xs text-emerald-50 mt-1">Cancel upto 1 hour before your trip at zero penalty. Save more with promo codes:</p>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center gap-2 relative z-10">
+            <button type="button" data-apply-promo="SAFAR10"
+              class="bg-white text-emerald-800 text-[11px] font-extrabold px-3 py-1.5 rounded-lg shadow-sm hover:bg-emerald-50 transition">
+              SAFAR10 (10% Off)
+            </button>
+            <button type="button" data-apply-promo="AKS100"
+              class="bg-amber-300 text-slate-900 text-[11px] font-extrabold px-3 py-1.5 rounded-lg shadow-sm hover:bg-amber-200 transition">
+              AKS100 (₹100 Off)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHAT SETS SAFAR APART? -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-14">
+      <h2 id="sec-apart-title" class="text-center text-xl sm:text-2xl font-black text-ocean-primary uppercase tracking-wide mb-6">
+        WHAT SETS SAFAR APART?
+      </h2>
+      <div class="rounded-3xl bg-gradient-to-r from-[#1ca2d8] via-[#0d8abc] to-[#0077b6] p-6 sm:p-8 shadow-lg text-white">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-3.5">
+            <div class="w-16 h-16 rounded-full bg-white text-ocean-primary flex items-center justify-center shadow-md shrink-0">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold leading-snug">Clean and Hygienic Cars</h3>
+              <p class="text-[11px] text-sky-100 mt-0.5">Sanitized AC cabs before every trip</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-3.5">
+            <div class="w-16 h-16 rounded-full bg-white text-ocean-primary flex items-center justify-center shadow-md shrink-0">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold leading-snug">Transparent Billing</h3>
+              <p class="text-[11px] text-sky-100 mt-0.5">Clear 9-Ending KM Logic &amp; Fare Breakup</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-3.5">
+            <div class="w-16 h-16 rounded-full bg-white text-ocean-primary flex items-center justify-center shadow-md shrink-0">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold leading-snug">Expert Local Chauffeurs</h3>
+              <p class="text-[11px] text-sky-100 mt-0.5">Verified, courteous Vindhya route experts</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-3.5">
+            <div class="w-16 h-16 rounded-full bg-white text-ocean-primary flex items-center justify-center shadow-md shrink-0">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold leading-snug">Vindhya &amp; 30+ Major Cities</h3>
+              <p class="text-[11px] text-sky-100 mt-0.5">Rewa to Prayagraj, Kashi, Bhopal &amp; Metros</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. OUR SERVICES (4-Column Grid) -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-14">
+      <h2 id="sec-services-title" class="text-center text-xl sm:text-2xl font-black text-ocean-primary uppercase tracking-wide mb-6">
+        OUR SERVICES
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Service 1: Roundtrip -->
+        <div data-service-tab="roundtrip" role="button" tabindex="0"
+          class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden cursor-pointer transition flex flex-col group">
+          <div class="h-32 bg-gradient-to-br from-[#004e7c] to-[#0d8abc] p-4 flex items-center justify-center relative">
+            <svg viewBox="0 0 160 80" class="w-36 h-auto group-hover:scale-105 transition">
+              <path d="M10 68 Q80 54 150 68" stroke="rgba(255,255,255,0.35)" stroke-width="3" fill="none"/>
+              <path d="M28 54 L36 32 Q42 22 60 22 L102 22 Q115 22 124 34 L138 40 Q142 42 142 50 L142 56 L26 56 Z" fill="#ffffff"/>
+              <path d="M44 35 L52 26 L98 26 L108 35 Z" fill="#0f172a"/>
+              <circle cx="48" cy="56" r="9" fill="#0f172a"/><circle cx="48" cy="56" r="4" fill="#cbd5e1"/>
+              <circle cx="120" cy="56" r="9" fill="#0f172a"/><circle cx="120" cy="56" r="4" fill="#cbd5e1"/>
+            </svg>
+            <span class="absolute bottom-2.5 right-3 bg-white text-ocean-primary text-[10px] font-black px-2 py-0.5 rounded-full shadow">ROUNDTRIP</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-black text-ocean-primary uppercase">ROUNDTRIP CABS</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Comfortable doorstep-to-doorstep roundtrip cabs from Rewa &amp; Govindgarh for family trips, Darshan tours, and weekend getaways.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-[10px] font-bold text-slate-600">
+              <div><span class="block text-base">🧑‍✈️</span>Expert Driver</div>
+              <div><span class="block text-base">🛡️</span>Safe &amp; Clean</div>
+              <div><span class="block text-base">📍</span>Multi Stops</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2: Oneway -->
+        <div data-service-tab="oneway" role="button" tabindex="0"
+          class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden cursor-pointer transition flex flex-col group">
+          <div class="h-32 bg-gradient-to-br from-[#0d8abc] to-[#00a896] p-4 flex items-center justify-center relative">
+            <svg viewBox="0 0 160 80" class="w-36 h-auto group-hover:scale-105 transition">
+              <path d="M18 56 C55 56 60 28 100 28 L138 28" stroke="#fde047" stroke-width="3" stroke-dasharray="6 4" fill="none"/>
+              <circle cx="22" cy="56" r="7" fill="#ffffff"/>
+              <path d="M138 14 C131 14 126 19 126 26 C126 35 138 46 138 46 C138 46 150 35 150 26 C150 19 145 14 138 14 Z" fill="#ffffff"/>
+              <circle cx="138" cy="25" r="4" fill="#0d8abc"/>
+            </svg>
+            <span class="absolute bottom-2.5 right-3 bg-white text-teal-700 text-[10px] font-black px-2 py-0.5 rounded-full shadow">ONEWAY</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-black text-ocean-primary uppercase">ONEWAY DROPS</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Pay only one-side fare on Prayagraj, Varanasi, Satna, Jabalpur, Bhopal &amp; 30+ intercity routes with transparent 9-ending km billing.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-[10px] font-bold text-slate-600">
+              <div><span class="block text-base">🛣️</span>30+ Routes</div>
+              <div><span class="block text-base">💰</span>Lowest Fare</div>
+              <div><span class="block text-base">✅</span>All Inclusive</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3: Local Rentals -->
+        <div data-service-tab="local" role="button" tabindex="0"
+          class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden cursor-pointer transition flex flex-col group">
+          <div class="h-32 bg-gradient-to-br from-[#f37021] to-[#f59e0b] p-4 flex items-center justify-center relative">
+            <svg viewBox="0 0 120 80" class="w-28 h-auto group-hover:scale-105 transition">
+              <circle cx="60" cy="40" r="28" fill="#ffffff"/>
+              <circle cx="60" cy="40" r="22" stroke="#f37021" stroke-width="3" fill="none"/>
+              <path d="M60 24 V40 L72 47" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            <span class="absolute bottom-2.5 right-3 bg-white text-cta-orange text-[10px] font-black px-2 py-0.5 rounded-full shadow">2–12 HRS</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-black text-ocean-primary uppercase">LOCAL RENTALS</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                Flexible hourly packages from 2 hrs (20 km) up to 12 hrs (120 km) for Rewa city meetings, shopping, hospital visits &amp; events.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-[10px] font-bold text-slate-600">
+              <div><span class="block text-base">⏱️</span>6 Packages</div>
+              <div><span class="block text-base">🚘</span>At Disposal</div>
+              <div><span class="block text-base">🏙️</span>City Experts</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4: Airport Transfers -->
+        <div data-service-tab="airport" role="button" tabindex="0"
+          class="bg-white rounded-2xl shadow-md hover:shadow-xl border border-slate-200/80 overflow-hidden cursor-pointer transition flex flex-col group">
+          <div class="h-32 bg-gradient-to-br from-[#1e293b] to-[#005b8f] p-4 flex items-center justify-center relative">
+            <svg viewBox="0 0 120 80" class="w-28 h-auto group-hover:scale-105 transition">
+              <path d="M92 22 C88 18 80 21 72 28 L58 40 L26 30 L18 38 L44 52 L33 62 L22 60 L16 66 L32 72 L38 82 L44 76 L42 66 L52 56 L66 80 L74 72 L64 42 L78 30 C85 24 96 26 92 22 Z" fill="#ffffff" transform="translate(8,-8) scale(0.9)"/>
+            </svg>
+            <span class="absolute bottom-2.5 right-3 bg-white text-slate-900 text-[10px] font-black px-2 py-0.5 rounded-full shadow">AIRPORT</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-black text-ocean-primary uppercase">AIRPORT TRANSFERS</h3>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                On-time pickups &amp; drops for Rewa (REW), Prayagraj (IXD), Varanasi (VNS), Jabalpur (JLR), and Bhopal (BHO) Airports.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-1 text-center text-[10px] font-bold text-slate-600">
+              <div><span class="block text-base">✈️</span>On-Time</div>
+              <div><span class="block text-base">🧳</span>Carrier Opt.</div>
+              <div><span class="block text-base">🌙</span>24×7 Ready</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ABOUT SECTION: VINDHYA'S PREMIER INTERCITY & LOCAL CAB SERVICES -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-16">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Left: Editorial Text -->
+        <div class="lg:col-span-7 space-y-4">
+          <span class="inline-block bg-ocean-soft text-ocean-primary text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+            About Safar • AKS Empire
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-ocean-primary leading-tight">
+            Vindhya's Premier Intercity and Local Cab Services
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>Safar – Car Rentals &amp; Taxi</strong> (operated by <strong>AKS Lifestyle &amp; Services</strong>, Ward 09, Govindgarh, Rewa) has been serving travelers across Rewa, Satna, Sidhi, Prayagraj, and Varanasi for over <strong>6 years</strong>. From quick local drops to long-distance outstation highways, we deliver clean vehicles, courteous chauffeurs, and transparent 9-ending km billing.
+          </p>
+
+          <div class="pt-2">
+            <h3 class="text-base font-extrabold text-ocean-light">Exploring Vindhya &amp; India, one road trip at a time</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Whether you are visiting <strong>Maihar Devi</strong>, <strong>Chitrakoot Dham</strong>, <strong>Prayagraj Sangam</strong>, <strong>Kashi Vishwanath (Varanasi)</strong>, or travelling for business to <strong>Jabalpur, Bhopal, Indore, or New Delhi</strong>, our chauffeur-driven fleet lets you sit back and enjoy every mile in comfort.
+            </p>
+          </div>
+
+          <div class="pt-1">
+            <h3 class="text-base font-extrabold text-ocean-light">No matter where you travel – we've got a cab for you</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Choose from <strong>Swift, Hyundai Verna, Maruti Ertiga, Mahindra Bolero, Scorpio Classic, Scorpio N, and Toyota Innova Crysta (6+1)</strong>. Book at ₹0 advance, pay 25% via instant PhonePe UPI to save ₹220, or reserve VIP wedding cars directly on WhatsApp.
+            </p>
+          </div>
+
+          <p class="text-sm font-bold text-slate-800 pt-2">
+            Trust us when we say: <span class="text-ocean-primary">Travel begins with Safar.</span>
+          </p>
+        </div>
+
+        <!-- Right: Illustrated Road-Trip / Luxury Interior + Customer Reviews -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl bg-gradient-to-br from-sky-100 via-ocean-soft to-amber-50 border border-sky-200 p-5 overflow-hidden shadow-inner">
+            <svg viewBox="0 0 360 190" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sky & Sun -->
+              <rect width="360" height="110" rx="12" fill="#bae6fd"/>
+              <circle cx="290" cy="42" r="22" fill="#fde047"/>
+              <!-- Vindhya Hills -->
+              <path d="M0 110 Q70 55 150 95 T360 85 L360 115 L0 115 Z" fill="#0d8abc" opacity="0.45"/>
+              <path d="M0 115 Q120 72 220 105 T360 98 L360 120 L0 120 Z" fill="#005b8f" opacity="0.6"/>
+              <!-- Highway -->
+              <rect y="115" width="360" height="75" rx="8" fill="#1e293b"/>
+              <line x1="15" y1="152" x2="345" y2="152" stroke="#f59e0b" stroke-width="4" stroke-dasharray="18 14"/>
+              <!-- Luxury White SUV -->
+              <g transform="translate(75, 76)">
+                <ellipse cx="105" cy="70" rx="85" ry="7" fill="#0f172a" opacity="0.45"/>
+                <path d="M18 54 L28 22 Q36 12 62 12 L134 12 Q152 12 166 28 L194 34 Q202 38 202 48 L202 58 L16 58 Z" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+                <path d="M40 31 L50 18 L130 18 L148 31 Z" fill="#0f172a"/>
+                <rect x="82" y="18" width="4" height="13" fill="#ffffff"/>
+                <rect x="114" y="18" width="4" height="13" fill="#ffffff"/>
+                <path d="M180 39 L198 39 L199 45 L183 45 Z" fill="#38bdf8"/>
+                <circle cx="52" cy="58" r="14" fill="#0f172a"/><circle cx="52" cy="58" r="7" fill="#cbd5e1"/>
+                <circle cx="164" cy="58" r="14" fill="#0f172a"/><circle cx="164" cy="58" r="7" fill="#cbd5e1"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Customer Review Highlights -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900">Rahul Tiwari</span>
+                <span class="text-[10px] text-amber-500">★★★★★</span>
+              </div>
+              <p class="text-[10px] font-bold text-ocean-primary">Rewa → Prayagraj</p>
+              <p class="text-[11px] text-slate-600 mt-1 leading-snug">"Clean Scorpio Classic, polite driver &amp; exact on-time pickup."</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-slate-900">Anjali Singh</span>
+                <span class="text-[10px] text-amber-500">★★★★★</span>
+              </div>
+              <p class="text-[10px] font-bold text-ocean-primary">Govindgarh → Maihar</p>
+              <p class="text-[11px] text-slate-600 mt-1 leading-snug">"Booked Ertiga for family Darshan. Very transparent rates!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. QUICK ROUTES & DIRECTORY GRID (Savaari-style Clickable Links) -->
+    <section class="max-w-6xl mx-auto w-full px-4 sm:px-6 mt-14 mb-16 space-y-8">
+      <!-- Car Rental Services -->
+      <div>
+        <h3 class="text-sm font-black text-slate-900 uppercase tracking-wide mb-3">Car Rental Services</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-semibold text-ocean-light">
+          <button type="button" data-quick-local="Rewa, Madhya Pradesh" class="text-left hover:underline">Car rental in Rewa</button>
+          <button type="button" data-quick-local="Govindgarh, Madhya Pradesh" class="text-left hover:underline">Car rental in Govindgarh</button>
+          <button type="button" data-quick-local="Satna, Madhya Pradesh" class="text-left hover:underline">Car rental in Satna</button>
+          <button type="button" data-quick-local="Sidhi, Madhya Pradesh" class="text-left hover:underline">Car rental in Sidhi</button>
+          <button type="button" data-quick-local="Prayagraj, Uttar Pradesh" class="text-left hover:underline">Car rental in Prayagraj</button>
+          <button type="button" data-quick-local="Varanasi, Uttar Pradesh" class="text-left hover:underline">Car rental in Varanasi</button>
+          <button type="button" data-quick-local="Jabalpur, Madhya Pradesh" class="text-left hover:underline">Car rental in Jabalpur</button>
+          <button type="button" data-quick-local="Bhopal, Madhya Pradesh" class="text-left hover:underline">Car rental in Bhopal</button>
+        </div>
+      </div>
+
+      <!-- Popular Outstation Routes -->
+      <div>
+        <h3 class="text-sm font-black text-slate-900 uppercase tracking-wide mb-3">Popular Outstation Routes (9-Ending KM)</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs font-semibold text-ocean-light">
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Govindgarh, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Govindgarh (19 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Satna, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Satna (59 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Maihar, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Maihar (89 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Chitrakoot, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Chitrakoot (129 km)</button>
+          <button type="button" data-quick-route="Prayagraj, Uttar Pradesh|Rewa, Madhya Pradesh|oneway" class="text-left hover:underline">Prayagraj to Rewa (149 km)</button>
+          <button type="button" data-quick-route="Varanasi, Uttar Pradesh|Rewa, Madhya Pradesh|oneway" class="text-left hover:underline">Varanasi to Rewa (229 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Jabalpur, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Jabalpur (239 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Ayodhya, Uttar Pradesh|oneway" class="text-left hover:underline">Rewa to Ayodhya (299 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|Bhopal, Madhya Pradesh|oneway" class="text-left hover:underline">Rewa to Bhopal (519 km)</button>
+          <button type="button" data-quick-route="Rewa, Madhya Pradesh|New Delhi, Delhi|oneway" class="text-left hover:underline">Rewa to New Delhi (789 km)</button>
+        </div>
+      </div>
+
+      <!-- Airport Taxi Services -->
+      <div>
+        <h3 class="text-sm font-black text-slate-900 uppercase tracking-wide mb-3">Airport Taxi Services</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs font-semibold text-ocean-light">
+          <button type="button" data-quick-airport="Rewa Airport (REW)" class="text-left hover:underline">Rewa Airport Taxi (REW)</button>
+          <button type="button" data-quick-airport="Prayagraj Airport (IXD)" class="text-left hover:underline">Prayagraj Airport Taxi (IXD)</button>
+          <button type="button" data-quick-airport="Varanasi Airport (VNS)" class="text-left hover:underline">Varanasi Airport Taxi (VNS)</button>
+          <button type="button" data-quick-airport="Jabalpur Airport (JLR)" class="text-left hover:underline">Jabalpur Airport Taxi (JLR)</button>
+          <button type="button" data-quick-airport="Bhopal Airport (BHO)" class="text-left hover:underline">Bhopal Airport Taxi (BHO)</button>
+        </div>
+      </div>
+
+      <!-- Wedding & Fleet Services -->
+      <div>
+        <h3 class="text-sm font-black text-slate-900 uppercase tracking-wide mb-3">Wedding &amp; Fleet Services</h3>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-quick-fleet="Hatchback" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Swift (₹15/km)</button>
+          <button type="button" data-quick-fleet="Sedan" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Hyundai Verna (₹16/km)</button>
+          <button type="button" data-quick-fleet="SUV" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Maruti Ertiga (₹18/km)</button>
+          <button type="button" data-quick-fleet="SUV" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Mahindra Bolero (₹18/km)</button>
+          <button type="button" data-quick-fleet="SUV" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Scorpio Classic (₹20/km)</button>
+          <button type="button" data-quick-fleet="Premium" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Scorpio N (₹22/km)</button>
+          <button type="button" data-quick-fleet="Premium" class="bg-white border border-slate-200 hover:border-ocean-light text-slate-700 hover:text-ocean-primary text-xs font-bold px-3.5 py-1.5 rounded-full transition">Innova Crysta 6+1 (₹25/km)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SKY-BLUE FOOTER (Savaari-Style 3 Columns) -->
+    <footer class="bg-gradient-to-b from-[#1ca2d8] to-[#0077b6] text-white mt-auto">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <!-- Column 1: COMPANY -->
+        <div>
+          <h4 class="text-sm font-black uppercase tracking-wider mb-3">COMPANY</h4>
+          <ul class="space-y-2 text-xs text-sky-50 font-medium">
+            <li><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="hover:underline">About Safar</button></li>
+            <li><span>AKS Lifestyle &amp; Services</span></li>
+            <li><span>AKS Empire (Rewa &amp; Vindhya)</span></li>
+            <li><button type="button" id="btn-footer-terms" class="hover:underline">Terms &amp; Conditions</button></li>
+            <li><span>Free Cancellation Policy (1 hr prior)</span></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: SERVICES -->
+        <div>
+          <h4 class="text-sm font-black uppercase tracking-wider mb-3">SERVICES</h4>
+          <ul class="space-y-2 text-xs text-sky-50 font-medium">
+            <li><button type="button" data-service-tab="local" class="hover:underline">Local Car Rentals (2–12 Hrs)</button></li>
+            <li><button type="button" data-service-tab="roundtrip" class="hover:underline">Outstation Roundtrip Taxi</button></li>
+            <li><button type="button" data-service-tab="oneway" class="hover:underline">One Way Intercity Cabs</button></li>
+            <li><button type="button" data-service-tab="airport" class="hover:underline">Airport Taxi Transfers</button></li>
+            <li><button type="button" id="btn-footer-wedding" class="hover:underline">Darshan &amp; Wedding VIP Fleet</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: GET IN TOUCH -->
+        <div>
+          <h4 class="text-sm font-black uppercase tracking-wider mb-3">GET IN TOUCH</h4>
+          <p class="text-xs text-sky-50 leading-relaxed font-medium">
+            Ward 09, Govindgarh, Rewa, Madhya Pradesh<br/>
+            24×7 Helpline: <strong>+91 9630115035</strong>
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2.5">
+            <a href="tel:+919630115035"
+              class="bg-white text-ocean-primary hover:bg-sky-50 text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
+              📞 Call Now
+            </a>
+            <a href="https://wa.me/919630115035?text=Namaste%20Safar!%20Mujhe%20cab%20booking%20ki%20jankari%20chahiye." target="_blank" rel="noopener noreferrer"
+              class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-sm transition">
+              💬 WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 py-4 text-center px-4">
+        <p class="text-xs font-semibold text-sky-50">
+          © 2026 Safar – Car Rentals &amp; Taxi | An AKS Empire Venture
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: RESULTS (FULL RESPONSIVE WEB) ==================== -->
+  <div id="view-results" class="hidden flex-1 bg-slate-100 pb-16">
+    <!-- Sticky Search Summary Header -->
+    <div class="bg-white border-b border-slate-200 sticky top-16 sm:top-20 z-30 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" id="btn-results-back"
+            class="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 transition shrink-0" aria-label="Back">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="min-w-0">
+            <span id="res-trip-type" class="text-[11px] font-extrabold uppercase tracking-wider text-ocean-light">One Way</span>
+            <h2 id="res-route-title" class="text-base sm:text-lg font-black text-slate-900 truncate">Prayagraj → Rewa</h2>
+            <p id="res-datetime-sub" class="text-xs text-slate-500 font-medium truncate">13-12-2026 | 09:00 AM</p>
+          </div>
+        </div>
+
+        <button type="button" id="btn-modify-booking"
+          class="border-2 border-ocean-light text-ocean-light hover:bg-ocean-soft text-xs font-extrabold px-4 py-2 rounded-full transition shrink-0">
+          Modify Search
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar" id="filter-pills"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-4">
+      <!-- Trust Strip -->
+      <div class="bg-gradient-to-r from-[#003b5c] via-[#005b8f] to-[#003b5c] rounded-2xl py-3.5 px-4 grid grid-cols-3 gap-2 text-center text-white shadow-md">
+        <div class="text-xs sm:text-sm font-bold">₹ Book at Zero</div>
+        <div class="text-xs sm:text-sm font-bold">✓ Trusted Drivers</div>
+        <div class="text-xs sm:text-sm font-bold">🎧 24×7 Support</div>
+      </div>
+
+      <!-- Fleet Cards List (Always Sorted Low-to-High) -->
+      <div id="fleet-list" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: CHECKOUT (2-COLUMN DESKTOP) ==================== -->
+  <div id="view-checkout" class="hidden flex-1 bg-slate-100 pb-16">
+    <div class="bg-sky-50 border-b border-sky-100">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
+        <button type="button" id="btn-checkout-back"
+          class="p-2 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 transition" aria-label="Back to Cabs">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="min-w-0">
+          <h2 id="chk-header-route" class="text-base sm:text-lg font-black text-slate-900 truncate">Prayagraj → Rewa</h2>
+          <p id="chk-header-sub" class="text-xs font-medium text-slate-600 truncate">13-12-2026 | 09:00 AM • One Way</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column (7 cols): Contact & Pickup Details -->
+      <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+        <h3 class="text-base font-black text-slate-900 border-b border-slate-100 pb-3">Contact &amp; Pickup Details</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cust-name" class="block text-xs font-bold text-ocean-primary mb-1">Full Name *</label>
+            <input id="cust-name" type="text" placeholder="Enter your full name"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-ocean-light"/>
+          </div>
+
+          <div>
+            <label for="cust-phone" class="block text-xs font-bold text-ocean-primary mb-1">Mobile Number *</label>
+            <div class="flex gap-2">
+              <span class="bg-slate-100 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-slate-700">+91</span>
+              <input id="cust-phone" type="tel" maxlength="10" inputmode="numeric" value="" placeholder="Your Mobile Number"
+                class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-ocean-light"/>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="cust-email" class="block text-xs font-bold text-ocean-primary mb-1">Email ID (Optional)</label>
+          <input id="cust-email" type="email" placeholder="Enter your email for invoice"
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-ocean-light"/>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cust-pickup" class="block text-xs font-bold text-ocean-primary mb-1">Pickup Address / Landmark</label>
+            <input id="cust-pickup" type="text" placeholder="Exact pickup address"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-ocean-light"/>
+          </div>
+          <div>
+            <label for="cust-drop" class="block text-xs font-bold text-ocean-primary mb-1">Drop Address / Landmark</label>
+            <input id="cust-drop" type="text" placeholder="Exact drop address"
+              class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-ocean-light"/>
+          </div>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="pt-2 border-t border-slate-100">
+          <label for="promo-input" class="block text-xs font-bold text-slate-700 mb-1.5">Have a Promo Code?</label>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="Try SAFAR10 or AKS100"
+              class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold uppercase focus:outline-none focus:border-ocean-light"/>
+            <button type="button" id="btn-apply-promo"
+              class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold px-5 py-2.5 rounded-xl transition">
+              Apply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): Selected Cab Summary & Payment Options -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="chk-car-visual" class="w-20 shrink-0"></div>
+              <div class="min-w-0">
+                <h3 id="chk-car-name" class="text-base font-black text-slate-900">Swift</h3>
+                <p id="chk-car-sub" class="text-xs text-slate-500">Hatchback • AC</p>
+                <span id="chk-kms-pill" class="inline-block mt-1 bg-ocean-soft text-ocean-primary text-[11px] font-bold px-2.5 py-0.5 rounded-md">149 kms included</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="chk-base-fare" class="text-xl font-black text-slate-900">₹2,757</div>
+              <div id="chk-taxes-line" class="text-[11px] text-slate-500">+ ₹663 (Taxes)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs">
+            <span class="font-semibold text-slate-600">Free cancellation till 1 hr before ride</span>
+            <button type="button" id="btn-open-breakup" class="font-extrabold text-ocean-light hover:underline">
+              Fare Breakup ›
+            </button>
+          </div>
+
+          <!-- Payment Option Selector -->
+          <div class="space-y-2 pt-2 border-t border-slate-100">
+            <p class="text-xs font-extrabold text-slate-800 uppercase tracking-wide">Choose Payment Option</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay-opt="zero" id="pay-opt-zero"
+                class="rounded-xl border p-2.5 text-center transition">
+                <span class="block text-[11px] font-bold text-slate-800">Book at ₹0</span>
+                <span class="block text-xs font-black text-ocean-light mt-0.5">Pay later</span>
+              </button>
+
+              <button type="button" data-pay-opt="partial" id="pay-opt-partial"
+                class="rounded-xl border p-2.5 text-center relative transition">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Save ₹220</span>
+                <span class="block text-[11px] font-bold text-slate-800 mt-0.5">Pay 25%</span>
+                <span id="pay-val-partial" class="block text-xs font-black text-ocean-light mt-0.5">₹800</span>
+              </button>
+
+              <button type="button" data-pay-opt="full" id="pay-opt-full"
+                class="rounded-xl border p-2.5 text-center relative transition">
+                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Save ₹220</span>
+                <span class="block text-[11px] font-bold text-slate-800 mt-0.5">Pay 100%</span>
+                <span id="pay-val-full" class="block text-xs font-black text-ocean-light mt-0.5">₹3,200</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="chk-savings-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-xs font-bold text-emerald-800 text-center">
+            🎉 You saved ₹220 on this booking!
+          </div>
+
+          <p id="chk-reserve-note" class="text-xs font-semibold text-slate-600 text-center"></p>
+
+          <button type="button" id="btn-confirm-booking"
+            class="w-full bg-cta-orange hover:bg-cta-hover active:scale-[0.99] text-white font-black text-sm uppercase tracking-wider py-3.5 rounded-xl shadow-lg shadow-orange-500/30 transition">
+            CONFIRM BOOKING
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DARSHAN PACKAGES MODAL ==================== -->
+  <div id="darshan-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-gradient-to-r from-amber-500 to-cta-orange text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider font-bold text-amber-100">Spiritual Road Trips</p>
+          <h3 class="text-base font-black">🛕 Darshan &amp; Tour Packages</h3>
+        </div>
+        <button type="button" id="btn-close-darshan" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 font-bold">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[75vh] overflow-y-auto">
+        <button type="button" data-quick-route="Rewa, Madhya Pradesh|Maihar, Madhya Pradesh|roundtrip"
+          class="text-left p-3.5 rounded-2xl border border-slate-200 hover:border-cta-orange hover:bg-amber-50/50 transition">
+          <div class="text-sm font-black text-slate-900">Maihar Devi</div>
+          <div class="text-xs text-slate-500">179 km Round Trip • From ₹2,685</div>
+        </button>
+        <button type="button" data-quick-route="Rewa, Madhya Pradesh|Chitrakoot, Madhya Pradesh|roundtrip"
+          class="text-left p-3.5 rounded-2xl border border-slate-200 hover:border-cta-orange hover:bg-amber-50/50 transition">
+          <div class="text-sm font-black text-slate-900">Chitrakoot Dham</div>
+          <div class="text-xs text-slate-500">259 km Round Trip • From ₹3,885</div>
+        </button>
+        <button type="button" data-quick-route="Rewa, Madhya Pradesh|Prayagraj, Uttar Pradesh|roundtrip"
+          class="text-left p-3.5 rounded-2xl border border-slate-200 hover:border-cta-orange hover:bg-amber-50/50 transition">
+          <div class="text-sm font-black text-slate-900">Prayagraj Sangam</div>
+          <div class="text-xs text-slate-500">299 km Round Trip • From ₹4,485</div>
+        </button>
+        <button type="button" data-quick-route="Rewa, Madhya Pradesh|Varanasi, Uttar Pradesh|roundtrip"
+          class="text-left p-3.5 rounded-2xl border border-slate-200 hover:border-cta-orange hover:bg-amber-50/50 transition">
+          <div class="text-sm font-black text-slate-900">Kashi Vishwanath</div>
+          <div class="text-xs text-slate-500">449 km Round Trip • From ₹6,735</div>
+        </button>
+        <button type="button" data-quick-route="Rewa, Madhya Pradesh|Ayodhya, Uttar Pradesh|roundtrip"
+          class="sm:col-span-2 text-left p-3.5 rounded-2xl border border-slate-200 hover:border-cta-orange hover:bg-amber-50/50 transition">
+          <div class="text-sm font-black text-slate-900">Ayodhya Ram Mandir</div>
+          <div class="text-xs text-slate-500">599 km Round Trip • From ₹8,985</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FARE BREAKUP MODAL ==================== -->
+  <div id="fare-breakup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">Fare Breakup &amp; Policy</h3>
+        <button type="button" id="btn-close-breakup" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs max-h-[75vh] overflow-y-auto">
+        <div class="flex justify-between font-bold text-sm text-slate-900">
+          <span>Base Fare (<span id="fb-kms-label">149 kms</span>)</span>
+          <span id="fb-base-fare">₹2,757</span>
+        </div>
+        <div id="fb-carrier-row" class="hidden flex justify-between text-slate-700">
+          <span>Luggage Carrier Add-on</span>
+          <strong id="fb-carrier-val">₹149</strong>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Driver Allowance</span>
+          <strong id="fb-driver-allow">₹500</strong>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>GST (5%)</span>
+          <strong id="fb-gst">₹163</strong>
+        </div>
+        <div id="fb-instant-row" class="hidden flex justify-between text-emerald-700 font-bold">
+          <span>Prepay Instant Discount</span>
+          <span>- ₹220</span>
+        </div>
+        <div id="fb-promo-row" class="hidden flex justify-between text-emerald-700 font-bold">
+          <span id="fb-promo-label">Promo Discount</span>
+          <span id="fb-promo-val">- ₹100</span>
+        </div>
+        <div class="pt-2 border-t border-slate-200 flex justify-between text-base font-black text-slate-900">
+          <span>Grand Total</span>
+          <span id="fb-grand-total">₹3,200</span>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-1 text-[11px] text-slate-700">
+          <div class="font-extrabold text-amber-900">📋 Extra KM, Waiting &amp; Night Policy</div>
+          <div class="flex justify-between"><span>Extra KM Rate:</span><strong id="fb-extra-km">₹15/km</strong></div>
+          <div class="flex justify-between"><span>Waiting / Extra Hour:</span><strong id="fb-extra-hr">₹150/hr</strong></div>
+          <div class="flex justify-between"><span>Night Charge (10 PM – 6 AM):</span><strong>₹300/night</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MY BOOKINGS MODAL ==================== -->
+  <div id="bookings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-up">
+      <div class="bg-ocean-primary text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="text-base font-black">My Safar Bookings</h3>
+        <button type="button" id="btn-close-bookings" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 font-bold">✕</button>
+      </div>
+      <div id="bookings-list" class="p-4 space-y-2.5 max-h-[65vh] overflow-y-auto bg-slate-50"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION & PHONEPE UPI QR MODAL ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+      <div class="bg-emerald-600 text-white px-5 py-4 text-center shrink-0">
+        <div class="w-10 h-10 rounded-full bg-white/20 mx-auto flex items-center justify-center text-lg font-black mb-1">✓</div>
+        <h3 class="text-base font-black">Booking Confirmed!</h3>
+        <p id="conf-booking-id" class="text-xs text-emerald-100 font-semibold">Booking ID: SFR123456</p>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-3 text-xs overflow-y-auto">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-1.5">
+          <div class="flex justify-between"><span class="text-slate-500">Vehicle:</span><strong id="conf-car" class="text-slate-900">Swift</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Route:</span><strong id="conf-route" class="text-slate-900 text-right max-w-[65%]">Prayagraj → Rewa</strong></div>
+          <div class="flex justify-between"><span class="text-slate-500">Date &amp; Time:</span><strong id="conf-datetime" class="text-slate-900">13-12-2026 | 09:00 AM</strong></div>
+          <div class="flex justify-between pt-1.5 border-t border-slate-200 text-sm"><span class="font-bold text-slate-800">Total Fare:</span><strong id="conf-total" class="text-ocean-primary">₹3,200</strong></div>
+          <div id="conf-balance-row" class="hidden flex justify-between text-emerald-700 font-bold">
+            <span>Balance to Driver:</span>
+            <strong id="conf-balance-amt">₹2,400</strong>
+          </div>
+        </div>
+
+        <!-- PhonePe Merchant UPI Box -->
+        <div id="conf-upi-box" class="hidden bg-sky-50 border-2 border-ocean-light/40 rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-ocean-primary">⚡ PhonePe / UPI Payment</span>
+            <strong id="conf-upi-amount" class="text-sm font-black text-slate-900">₹800</strong>
+          </div>
+
+          <div class="bg-white rounded-2xl p-3.5 border border-sky-200 flex flex-col items-center text-center shadow-sm">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="w-5 h-5 rounded-full bg-[#5f259f] text-white text-[11px] font-black flex items-center justify-center">पे</span>
+              <span class="text-sm font-black text-[#5f259f]">PhonePe</span>
+            </div>
+            <div class="bg-[#f37021] text-white text-[10px] font-black uppercase px-3 py-1 rounded-full mb-2">
+              AKS LIFESTYLE &amp; SERVICES
+            </div>
+            <img id="conf-upi-qr-img" src="" alt="AKS LIFESTYLE & SERVICES UPI QR"
+              class="w-44 h-44 rounded-xl border border-slate-200 p-1.5 bg-white object-contain"
+              onerror="this.src='https://placehold.co/220x220/ffffff/005b8f?text=UPI:+Q149182012@ybl'"/>
+            <p class="text-[11px] font-extrabold text-slate-900 mt-2">Q149182012@ybl</p>
+            <p class="text-[10px] text-slate-500 font-semibold">Terminal 5 - Q149182012 • BHIM | UPI</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" id="btn-save-qr"
+              class="bg-ocean-primary hover:bg-ocean-dark text-white text-[10px] font-extrabold py-2 rounded-xl transition">
+              ⬇ Save QR
+            </button>
+            <button type="button" id="btn-copy-upi"
+              class="bg-white border border-sky-200 text-ocean-primary hover:bg-ocean-soft text-[10px] font-extrabold py-2 rounded-xl transition">
+              📋 Copy UPI
+            </button>
+            <button type="button" id="btn-copy-amt"
+              class="bg-white border border-sky-200 text-ocean-primary hover:bg-ocean-soft text-[10px] font-extrabold py-2 rounded-xl transition">
+              📋 Copy ₹
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <a id="btn-upi-phonepe" href="#" target="_blank" rel="noopener noreferrer"
+              class="bg-[#5f259f] text-white text-[11px] font-bold py-2 rounded-xl text-center hover:opacity-95 transition">PhonePe</a>
+            <a id="btn-upi-gpay" href="#" target="_blank" rel="noopener noreferrer"
+              class="bg-[#1a73e8] text-white text-[11px] font-bold py-2 rounded-xl text-center hover:opacity-95 transition">GPay</a>
+            <a id="btn-upi-paytm" href="#" target="_blank" rel="noopener noreferrer"
+              class="bg-[#00baf2] text-white text-[11px] font-bold py-2 rounded-xl text-center hover:opacity-95 transition">Paytm</a>
+          </div>
+
+          <div class="bg-white border border-sky-200 rounded-xl px-3 py-2">
+            <label for="conf-utr-input" class="block text-[10px] font-bold text-ocean-primary">UTR / Transaction Ref No. (Optional)</label>
+            <input id="conf-utr-input" type="text" maxlength="24" placeholder="Enter 12-digit UTR after payment"
+              class="w-full bg-transparent text-xs font-bold text-slate-900 focus:outline-none mt-0.5"/>
+          </div>
+        </div>
+
+        <a id="btn-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+          <span>Confirm on WhatsApp</span>
+        </a>
+
+        <button type="button" id="btn-download-slip"
+          class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold text-xs py-3 rounded-xl transition">
+          ⬇ Download Branded Booking Slip (PNG)
+        </button>
+
+        <button type="button" id="btn-close-confirm"
+          class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-2.5 rounded-xl transition">
+          Back to Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl max-w-[90%] text-center"></div>
+
+  <!-- 30+ Cities Datalist -->
+  <datalist id="city-suggestions">
+    <option value="Rewa, Madhya Pradesh"></option>
+    <option value="Govindgarh, Madhya Pradesh"></option>
+    <option value="Satna, Madhya Pradesh"></option>
+    <option value="Sidhi, Madhya Pradesh"></option>
+    <option value="Maihar, Madhya Pradesh"></option>
+    <option value="Chitrakoot, Madhya Pradesh"></option>
+    <option value="Prayagraj, Uttar Pradesh"></option>
+    <option value="Katni, Madhya Pradesh"></option>
+    <option value="Mirzapur, Uttar Pradesh"></option>
+    <option value="Shahdol, Madhya Pradesh"></option>
+    <option value="Khajuraho, Madhya Pradesh"></option>
+    <option value="Singrauli, Madhya Pradesh"></option>
+    <option value="Varanasi, Uttar Pradesh"></option>
+    <option value="Jabalpur, Madhya Pradesh"></option>
+    <option value="Ayodhya, Uttar Pradesh"></option>
+    <option value="Kanpur, Uttar Pradesh"></option>
+    <option value="Lucknow, Uttar Pradesh"></option>
+    <option value="Gwalior, Madhya Pradesh"></option>
+    <option value="Raipur, Chhattisgarh"></option>
+    <option value="Nagpur, Maharashtra"></option>
+    <option value="Bhopal, Madhya Pradesh"></option>
+    <option value="Ujjain, Madhya Pradesh"></option>
+    <option value="Indore, Madhya Pradesh"></option>
+    <option value="New Delhi, Delhi"></option>
+    <option value="Kolkata, West Bengal"></option>
+    <option value="Hyderabad, Telangana"></option>
+    <option value="Ahmedabad, Gujarat"></option>
+    <option value="Pune, Maharashtra"></option>
+    <option value="Mumbai, Maharashtra"></option>
+    <option value="Chennai, Tamil Nadu"></option>
+    <option value="Bengaluru, Karnataka"></option>
+  </datalist>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SAFE STORAGE
+      // =========================================================================
+      const memStore = {};
+      function getStore(k, fb) {
+        try {
+          const v = window.localStorage.getItem(k);
+          if (v !== null) return JSON.parse(v);
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fb;
+      }
+      function setStore(k, v) {
+        memStore[k] = v;
+        try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+      }
+
+      // =========================================================================
+      // 2. STATIC CONFIG, FLEET, ROUTES & AIRPORTS
+      // =========================================================================
+      const UPI_ID = 'Q149182012@ybl';
+      const UPI_NAME = 'AKS LIFESTYLE & SERVICES';
+
+      const I18N = {
+        en: {
+          headline: 'CELEBRATING 6 YEARS OF SAFAR',
+          subline: "VINDHYA'S PREMIER INTERCITY, LOCAL & AIRPORT CABS",
+          explore: 'EXPLORE CABS',
+          wedding: 'Book Wedding / VIP',
+          bookings: 'My Bookings',
+          apart: 'WHAT SETS SAFAR APART?',
+          services: 'OUR SERVICES',
+          tabs: { oneway: 'ONE WAY', roundtrip: 'ROUND TRIP', local: 'LOCAL', airport: 'AIRPORT' },
+        },
+        hi: {
+          headline: 'सफर के 6 गौरवशाली वर्ष',
+          subline: 'विंध्य की प्रीमियर इंटरसिटी, लोकल व एयरपोर्ट कैब सेवा',
+          explore: 'कैब देखें (EXPLORE CABS)',
+          wedding: 'शादी / VIP बुकिंग',
+          bookings: 'मेरी बुकिंग्स',
+          apart: 'सफर सबसे खास क्यों है?',
+          services: 'हमारी सेवाएं',
+          tabs: { oneway: 'वन वे', roundtrip: 'राउंड ट्रिप', local: 'लोकल', airport: 'एयरपोर्ट' },
+        },
+      };
+
+      const FLEET = [
+        { id: 'swift', name: 'Swift', category: 'Hatchback', isPremium: false, fuel: 'CNG / Diesel', seats: 4, bags: 1, rtRate: 15, owRate: 18.5, minFare: 599, carrier: 149, rating: '4.6', tag: 'Lowest Price' },
+        { id: 'verna', name: 'Hyundai Verna', category: 'Sedan', isPremium: false, fuel: 'Petrol / Diesel', seats: 4, bags: 2, rtRate: 16, owRate: 20.0, minFare: 699, carrier: 149, rating: '4.8', tag: 'Comfort Sedan' },
+        { id: 'ertiga', name: 'Maruti Ertiga', category: 'SUV', isPremium: false, fuel: 'CNG / Diesel', seats: 6, bags: 2, rtRate: 18, owRate: 27.5, minFare: 899, carrier: 199, rating: '4.8', tag: 'Recommended' },
+        { id: 'bolero', name: 'Mahindra Bolero', category: 'SUV', isPremium: false, fuel: 'Diesel', seats: 7, bags: 2, rtRate: 18, owRate: 28.5, minFare: 899, carrier: 199, rating: '4.7', tag: 'Popular' },
+        { id: 'scorpio_classic', name: 'Scorpio Classic', category: 'SUV', isPremium: false, fuel: 'Diesel', seats: 7, bags: 2, rtRate: 20, owRate: 31.0, minFare: 999, carrier: 199, rating: '4.8', tag: 'Recommended' },
+        { id: 'scorpio_n', name: 'Scorpio N', category: 'SUV', isPremium: true, fuel: 'Diesel', seats: 7, bags: 3, rtRate: 22, owRate: 35.0, minFare: 1199, carrier: 249, rating: '4.9', tag: 'Premium' },
+        { id: 'innova', name: 'Innova Crysta (6+1)', category: 'SUV', isPremium: true, fuel: 'Diesel', seats: 6, bags: 3, rtRate: 25, owRate: 40.0, minFare: 1399, carrier: 249, rating: '4.9', tag: 'Premium' },
+      ];
+
+      const KNOWN_ROUTES = {
+        'govindgarh-rewa': { ow: 19, rt: 39 },
+        'rewa-satna': { ow: 59, rt: 119 },
+        'rewa-sidhi': { ow: 89, rt: 179 },
+        'rewa-maihar': { ow: 89, rt: 179 },
+        'rewa-chitrakoot': { ow: 129, rt: 259 },
+        'prayagraj-rewa': { ow: 149, rt: 299 },
+        'allahabad-rewa': { ow: 149, rt: 299 },
+        'rewa-katni': { ow: 149, rt: 299 },
+        'rewa-mirzapur': { ow: 159, rt: 319 },
+        'rewa-shahdol': { ow: 169, rt: 339 },
+        'rewa-khajuraho': { ow: 189, rt: 379 },
+        'rewa-singrauli': { ow: 199, rt: 399 },
+        'rewa-varanasi': { ow: 229, rt: 449 },
+        'rewa-jabalpur': { ow: 239, rt: 479 },
+        'rewa-ayodhya': { ow: 299, rt: 599 },
+        'rewa-kanpur': { ow: 339, rt: 679 },
+        'rewa-lucknow': { ow: 339, rt: 679 },
+        'rewa-gwalior': { ow: 459, rt: 919 },
+        'rewa-raipur': { ow: 479, rt: 959 },
+        'rewa-nagpur': { ow: 509, rt: 1019 },
+        'rewa-bhopal': { ow: 519, rt: 1039 },
+        'rewa-ujjain': { ow: 699, rt: 1399 },
+        'rewa-indore': { ow: 709, rt: 1419 },
+        'rewa-new delhi': { ow: 789, rt: 1579 },
+        'rewa-delhi': { ow: 789, rt: 1579 },
+        'rewa-kolkata': { ow: 879, rt: 1759 },
+        'rewa-hyderabad': { ow: 1009, rt: 2019 },
+        'rewa-ahmedabad': { ow: 1079, rt: 2159 },
+        'rewa-pune': { ow: 1239, rt: 2479 },
+        'rewa-mumbai': { ow: 1279, rt: 2559 },
+        'rewa-chennai': { ow: 1559, rt: 3119 },
+        'rewa-bengaluru': { ow: 1579, rt: 3159 },
+      };
+
+      const LOCAL_PACKAGES = [
+        { id: '2hr_20km', label: '2 hrs | 20 kms', hours: 2, kms: 20, baseAddon: 550 },
+        { id: '4hr_40km', label: '4 hrs | 40 kms', hours: 4, kms: 40, baseAddon: 950 },
+        { id: '6hr_60km', label: '6 hrs | 60 kms', hours: 6, kms: 60, baseAddon: 1250 },
+        { id: '8hr_80km', label: '8 hrs | 80 kms', hours: 8, kms: 80, baseAddon: 1450 },
+        { id: '10hr_100km', label: '10 hrs | 100 kms', hours: 10, kms: 100, baseAddon: 1650 },
+        { id: '12hr_120km', label: '12 hrs | 120 kms', hours: 12, kms: 120, baseAddon: 1850 },
+      ];
+
+      const AIRPORTS = [
+        { name: 'Rewa Airport (REW)', defaultDist: 19, distances: { govindgarh: 29, rewa: 19, satna: 59, sidhi: 99, maihar: 99, prayagraj: 149, varanasi: 239, jabalpur: 249 } },
+        { name: 'Prayagraj Airport (IXD)', defaultDist: 149, distances: { govindgarh: 169, rewa: 149, prayagraj: 19, allahabad: 19, satna: 189, varanasi: 139 } },
+        { name: 'Varanasi Airport (VNS)', defaultDist: 229, distances: { govindgarh: 249, rewa: 229, varanasi: 29, prayagraj: 139, mirzapur: 79 } },
+        { name: 'Jabalpur Airport (JLR)', defaultDist: 239, distances: { govindgarh: 259, rewa: 239, jabalpur: 19, katni: 99, satna: 199 } },
+        { name: 'Bhopal Airport (BHO)', defaultDist: 519, distances: { govindgarh: 539, rewa: 519, bhopal: 19, ujjain: 189, indore: 199 } },
+      ];
+
+      function getDefaultDate(offset) {
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      const state = {
+        view: 'home',
+        lang: getStore('safar_web_lang', 'en'),
+        activeTab: 'oneway',
+        airportMode: 'pickup',
+        fromCity: 'Prayagraj, Uttar Pradesh',
+        toCity: 'Rewa, Madhya Pradesh',
+        stops: [],
+        localCity: 'Rewa, Madhya Pradesh',
+        localPackageId: '8hr_80km',
+        airportName: 'Rewa Airport (REW)',
+        airportAddress: 'Govindgarh, Rewa, MP',
+        startDate: getDefaultDate(1),
+        startTime: '09:00',
+        returnDate: getDefaultDate(2),
+        filterCategory: 'All',
+        carrierSelected: {},
+        selectedCarId: null,
+        paymentOption: 'partial',
+        promoCode: '',
+        bookings: getStore('safar_web_bookings', []),
+        lastBooking: null,
+        lastPayNow: 0,
+        lastWaMsg: '',
+        lastQrUrl: '',
+      };
+
+      // =========================================================================
+      // 3. HELPERS & 7 DISTINCT WHITE-CAR SVGS
+      // =========================================================================
+      let toastT = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function copyTextSafe(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = String(text);
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg || ('Copied: ' + text)); } catch (e) { showToast(text); }
+        document.body.removeChild(ta);
+      }
+
+      function normalizeCity(s) {
+        return (s || '').toLowerCase().split(',')[0].split('(')[0].trim();
+      }
+
+      function toNineEnding(km) {
+        const n = Math.max(9, Math.round(Number(km) || 19));
+        return Math.floor((n - 1) / 10) * 10 + 9;
+      }
+
+      function lookupDistance(from, to, isRT) {
+        const a = normalizeCity(from);
+        const b = normalizeCity(to);
+        if (!a || !b || a === b) return isRT ? 249 : 149;
+        const direct = KNOWN_ROUTES[`${a}-${b}`] || KNOWN_ROUTES[`${b}-${a}`];
+        if (direct) return isRT ? direct.rt : direct.ow;
+        if (a === 'govindgarh' || b === 'govindgarh') {
+          const other = a === 'govindgarh' ? b : a;
+          const rr = KNOWN_ROUTES[`rewa-${other}`] || KNOWN_ROUTES[`${other}-rewa`];
+          if (rr) return isRT ? toNineEnding(rr.rt + 40) : toNineEnding(rr.ow + 20);
+        }
+        return isRT ? 249 : 149;
+      }
+
+      function calcAirportDist(airportName, addr) {
+        const ap = AIRPORTS.find(a => a.name === airportName) || AIRPORTS[0];
+        const low = (addr || '').toLowerCase();
+        if (low.includes('govindgarh') && ap.distances.govindgarh) return toNineEnding(ap.distances.govindgarh);
+        for (const k of Object.keys(ap.distances)) {
+          if (k !== 'govindgarh' && low.includes(k)) return toNineEnding(ap.distances[k]);
+        }
+        return toNineEnding(ap.defaultDist);
+      }
+
+      function fmtDate(d, t) {
+        if (!d) return '';
+        const [y, m, day] = d.split('-');
+        let tf = t || '09:00';
+        if (tf.includes(':')) {
+          let [hh, mm] = tf.split(':').map(Number);
+          const ap = hh >= 12 ? 'PM' : 'AM';
+          hh = hh % 12 || 12;
+          tf = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${ap}`;
+        }
+        return `${day}-${m}-${y} | ${tf}`;
+      }
+
+      const CAR_IMAGE_FILES = {
+        swift: 'swift.jpg',
+        verna: 'verna.jpg',
+        ertiga: 'ertiga.jpg',
+        bolero: 'bolero.png',
+        scorpio_classic: 'scorpio-classic.webp',
+        scorpio_n: 'scorpio-n.jpg',
+        innova: 'innova.jpg',
+      };
+
+      window.__safarImgError = function (img) {
+        const file = img.getAttribute('data-file');
+        const step = Number(img.getAttribute('data-step') || '0');
+        const fallbacks = [
+          'https://aksempires.github.io/' + file,
+          'https://raw.githubusercontent.com/aksempires/aksempires.github.io/main/' + file,
+          'https://raw.githubusercontent.com/aksempires/Safar/main/' + file,
+        ];
+        if (step < fallbacks.length) {
+          img.setAttribute('data-step', String(step + 1));
+          img.src = fallbacks[step];
+        } else {
+          img.onerror = null;
+          img.parentElement.innerHTML = '<svg viewBox="0 0 120 60" class="w-full h-full"><path d="M12 42 L20 22 Q26 14 44 14 L78 14 Q90 14 98 24 L110 29 Q114 32 114 39 L114 44 L12 44 Z" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><circle cx="32" cy="44" r="8" fill="#1e293b"/><circle cx="92" cy="44" r="8" fill="#1e293b"/></svg>';
+        }
+      };
+
+      function getCarSVG(id) {
+        const carObj = FLEET.find(c => c.id === id);
+        const carName = carObj ? carObj.name : 'Safar Cab';
+        const file = CAR_IMAGE_FILES[id] || 'swift.jpg';
+        return `<div class="w-24 h-16 rounded-xl border border-slate-200 bg-white p-1 flex items-center justify-center overflow-hidden shadow-sm">
+          <img src="./${file}" data-file="${file}" data-step="0" alt="${carName}"
+            class="w-full h-full object-contain"
+            onerror="window.__safarImgError(this)" />
+        </div>`;
+      }
+
+      // =========================================================================
+      // 4. PRICING ENGINE
+      // =========================================================================
+      function calculateFare(car) {
+        let includedKms = 149;
+        let baseFare = 0;
+        let tripHours = 6;
+
+        if (state.activeTab === 'roundtrip') {
+          const d1 = new Date(`${state.startDate}T${state.startTime || '09:00'}`);
+          const d2 = new Date(`${state.returnDate}T21:00`);
+          const hrs = (d2 - d1) / 3600000;
+          tripHours = isNaN(hrs) || hrs < 6 ? 6 : hrs;
+          includedKms = lookupDistance(state.fromCity, state.toCity, true);
+          baseFare = Math.max(car.minFare, Math.round(includedKms * car.rtRate));
+        } else if (state.activeTab === 'oneway') {
+          includedKms = lookupDistance(state.fromCity, state.toCity, false);
+          baseFare = Math.max(car.minFare, Math.round(includedKms * car.owRate));
+          tripHours = Math.max(6, Math.ceil(includedKms / 45));
+        } else if (state.activeTab === 'airport') {
+          includedKms = calcAirportDist(state.airportName, state.airportAddress);
+          baseFare = Math.max(car.minFare, Math.round(includedKms * car.owRate));
+          tripHours = Math.max(6, Math.ceil(includedKms / 45));
+        } else {
+          const pkg = LOCAL_PACKAGES.find(p => p.id === state.localPackageId) || LOCAL_PACKAGES[3];
+          includedKms = pkg.kms;
+          baseFare = Math.round(includedKms * car.rtRate + pkg.baseAddon);
+          tripHours = pkg.hours;
+        }
+
+        const driverAllowance = state.activeTab === 'roundtrip'
+          ? Math.max(1, Math.ceil(tripHours / 12)) * 500
+          : Math.max(1, Math.ceil(tripHours / 24)) * 500;
+        const gst = Math.round((baseFare + driverAllowance) * 0.05);
+        const taxesAndCharges = driverAllowance + gst;
+        const strikeFare = Math.round(baseFare / 0.88);
+        const offPercent = Math.round(((strikeFare - baseFare) / strikeFare) * 100);
+
+        return { includedKms, baseFare, strikeFare, offPercent, driverAllowance, gst, taxesAndCharges };
+      }
+
+      function computeTotals(car) {
+        const fare = calculateFare(car);
+        const hasCarrier = !!state.carrierSelected[car.id];
+        const carrierFee = hasCarrier ? car.carrier : 0;
+        let promoAmt = 0;
+        let promoLabel = '';
+        if (state.promoCode === 'AKS100') { promoAmt = 100; promoLabel = 'Promo (AKS100)'; }
+        else if (state.promoCode === 'SAFAR10' && fare.baseFare >= 1500) {
+          promoAmt = Math.min(500, Math.round(fare.baseFare * 0.10));
+          promoLabel = 'Promo (SAFAR10 - 10%)';
+        }
+        const instantDiscount = (state.paymentOption === 'partial' || state.paymentOption === 'full') ? 220 : 0;
+        const totalSavings = instantDiscount + promoAmt;
+        const grandTotal = Math.max(0, fare.baseFare + fare.taxesAndCharges + carrierFee - totalSavings);
+        const partialAmt = Math.round(grandTotal * 0.25);
+        const prepayTotal = Math.max(0, fare.baseFare + fare.taxesAndCharges + carrierFee - 220 - promoAmt);
+        const prepay25 = Math.round(prepayTotal * 0.25);
+        return { fare, hasCarrier, carrierFee, promoAmt, promoLabel, instantDiscount, totalSavings, grandTotal, partialAmt, remainingAmt: grandTotal - partialAmt, prepayTotal, prepay25 };
+      }
+
+      function getMeta() {
+        const via = state.stops.filter(s => s && s.trim()).length ? ` (via ${state.stops.filter(Boolean).join(', ')})` : '';
+        if (state.activeTab === 'oneway') return { type: 'One Way', route: `${state.fromCity} → ${state.toCity}${via}`, dt: fmtDate(state.startDate, state.startTime) };
+        if (state.activeTab === 'roundtrip') return { type: 'Round Trip', route: `${state.fromCity} ↔ ${state.toCity}${via}`, dt: `${fmtDate(state.startDate, state.startTime)} | Return: ${state.returnDate}` };
+        if (state.activeTab === 'local') {
+          const pkg = LOCAL_PACKAGES.find(p => p.id === state.localPackageId) || LOCAL_PACKAGES[3];
+          return { type: `Local (${pkg.label})`, route: state.localCity, dt: fmtDate(state.startDate, state.startTime) };
+        }
+        const isP = state.airportMode === 'pickup';
+        return { type: isP ? 'Airport Pickup' : 'Airport Drop', route: isP ? `${state.airportName} → ${state.airportAddress}` : `${state.airportAddress} → ${state.airportName}`, dt: fmtDate(state.startDate, state.startTime) };
+      }
+
+      // =========================================================================
+      // 5. VIEWS & RENDERING
+      // =========================================================================
+      function setView(v) {
+        state.view = v;
+        ['home', 'results', 'checkout'].forEach(id => {
+          document.getElementById(`view-${id}`).classList.toggle('hidden', id !== v);
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function applyLanguage() {
+        const d = I18N[state.lang] || I18N.en;
+        document.getElementById('hero-headline').textContent = d.headline;
+        document.getElementById('hero-subline').textContent = d.subline;
+        document.getElementById('btn-explore-cabs').textContent = d.explore;
+        document.getElementById('nav-wedding-text').textContent = d.wedding;
+        document.getElementById('nav-bookings-text').textContent = d.bookings;
+        document.getElementById('sec-apart-title').textContent = d.apart;
+        document.getElementById('sec-services-title').textContent = d.services;
+        ['oneway', 'roundtrip', 'local', 'airport'].forEach(t => {
+          document.getElementById(`tab-${t}`).textContent = d.tabs[t];
+        });
+      }
+
+      function renderTabs() {
+        ['oneway', 'roundtrip', 'local', 'airport'].forEach(t => {
+          const el = document.getElementById(`tab-${t}`);
+          el.className = t === state.activeTab
+            ? 'py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2 border-ocean-light bg-ocean-light text-white'
+            : 'py-3.5 sm:py-4 px-2 text-xs sm:text-sm font-extrabold tracking-wide uppercase transition border-b-2 border-transparent text-slate-600 hover:bg-slate-100';
+        });
+      }
+
+      function renderBookingForm() {
+        const c = document.getElementById('booking-form-fields');
+        if (state.activeTab === 'oneway' || state.activeTab === 'roundtrip') {
+          const isRT = state.activeTab === 'roundtrip';
+          const est = lookupDistance(state.fromCity, state.toCity, isRT);
+          const stopsHTML = state.stops.map((s, i) => `
+            <div class="flex items-center gap-2 bg-ocean-tint border border-sky-200 rounded-xl px-3 py-2">
+              <span class="text-xs font-bold text-ocean-primary">Stop ${i + 1}:</span>
+              <input data-stop-idx="${i}" list="city-suggestions" value="${s}" placeholder="Enter stop city" class="flex-1 bg-transparent text-xs font-bold focus:outline-none"/>
+              <button type="button" data-del-stop="${i}" class="text-rose-500 font-bold text-xs px-1">✕</button>
+            </div>`).join('');
+
+          c.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-${isRT ? '5' : '4'} gap-3 items-end">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">FROM</label>
+                <input id="in-from" list="city-suggestions" value="${state.fromCity}" placeholder="Pickup City"
+                  class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 relative">
+                <button type="button" id="btn-swap" title="Swap Cities"
+                  class="absolute -left-3.5 top-1/2 -translate-y-1/2 hidden sm:flex w-7 h-7 rounded-full bg-white border border-slate-300 shadow text-ocean-primary items-center justify-center text-xs font-bold hover:bg-ocean-soft">⇄</button>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">TO</label>
+                <input id="in-to" list="city-suggestions" value="${state.toCity}" placeholder="Drop City"
+                  class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP DATE</label>
+                <input id="in-date" type="date" value="${state.startDate}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+
+              ${isRT ? `
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">RETURN DATE</label>
+                <input id="in-ret-date" type="date" value="${state.returnDate}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>` : ''}
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP AT</label>
+                <input id="in-time" type="time" value="${state.startTime}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+            </div>
+
+            ${stopsHTML ? `<div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">${stopsHTML}</div>` : ''}
+
+            <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" id="btn-add-stop"
+                class="border border-ocean-light text-ocean-light hover:bg-ocean-soft text-xs font-bold px-3 py-1.5 rounded-lg transition">
+                + Add Stop
+              </button>
+              <span id="est-dist-badge" class="bg-ocean-soft border border-sky-200 text-ocean-primary text-xs font-extrabold px-3 py-1 rounded-full">
+                Estimated Distance: ${est} km
+              </span>
+            </div>
+          `;
+        } else if (state.activeTab === 'local') {
+          c.innerHTML = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">CITY</label>
+                <input id="in-local-city" list="city-suggestions" value="${state.localCity}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP DATE</label>
+                <input id="in-date" type="date" value="${state.startDate}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP AT</label>
+                <input id="in-time" type="time" value="${state.startTime}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">SELECT PACKAGE</label>
+                <select id="in-local-pkg" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5">
+                  ${LOCAL_PACKAGES.map(p => `<option value="${p.id}" ${p.id === state.localPackageId ? 'selected' : ''}>${p.label}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+          `;
+        } else {
+          const isP = state.airportMode === 'pickup';
+          const dist = calcAirportDist(state.airportName, state.airportAddress);
+          c.innerHTML = `
+            <div class="flex items-center gap-2 mb-3">
+              <button type="button" data-air-mode="pickup" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition ${isP ? 'bg-ocean-light text-white' : 'bg-slate-100 text-slate-600'}">PICKUP FROM AIRPORT</button>
+              <button type="button" data-air-mode="drop" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition ${!isP ? 'bg-ocean-light text-white' : 'bg-slate-100 text-slate-600'}">DROP TO AIRPORT</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">AIRPORT</label>
+                <select id="in-airport" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5">
+                  ${AIRPORTS.map(a => `<option value="${a.name}" ${a.name === state.airportName ? 'selected' : ''}>${a.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">${isP ? 'DROP ADDRESS' : 'PICKUP ADDRESS'}</label>
+                <input id="in-air-addr" list="city-suggestions" value="${state.airportAddress}" placeholder="City / Address"
+                  class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP DATE</label>
+                <input id="in-date" type="date" value="${state.startDate}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500">PICK UP AT</label>
+                <input id="in-time" type="time" value="${state.startTime}" class="w-full bg-transparent text-sm font-bold text-slate-900 focus:outline-none mt-0.5"/>
+              </div>
+            </div>
+            <div class="mt-3 flex justify-end">
+              <span id="est-air-badge" class="bg-ocean-soft border border-sky-200 text-ocean-primary text-xs font-extrabold px-3 py-1 rounded-full">
+                Estimated Airport Distance: ${dist} km
+              </span>
+            </div>
+          `;
+        }
+      }
+
+      function openResults() {
+        const meta = getMeta();
+        document.getElementById('res-trip-type').textContent = meta.type;
+        document.getElementById('res-route-title').textContent = meta.route;
+        document.getElementById('res-datetime-sub').textContent = meta.dt;
+        renderFilters();
+        renderFleet();
+        setView('results');
+      }
+
+      function renderFilters() {
+        const cats = ['All', 'Hatchback', 'Sedan', 'SUV', 'Premium'];
+        document.getElementById('filter-pills').innerHTML = cats.map(c => `
+          <button type="button" data-filter="${c}"
+            class="px-4 py-1.5 rounded-full text-xs font-bold border transition shrink-0 ${
+              state.filterCategory === c ? 'bg-ocean-light border-ocean-light text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+            }">${c}</button>
+        `).join('');
+      }
+
+      function renderFleet() {
+        const list = FLEET
+          .filter(c => state.filterCategory === 'All' || (state.filterCategory === 'Premium' ? c.isPremium : c.category === state.filterCategory))
+          .map(car => ({ car, fare: calculateFare(car) }))
+          .sort((a, b) => a.fare.baseFare - b.fare.baseFare);
+
+        document.getElementById('fleet-list').innerHTML = list.map(({ car, fare }) => {
+          const hasC = !!state.carrierSelected[car.id];
+          const disp = fare.baseFare + (hasC ? car.carrier : 0);
+          const strike = fare.strikeFare + (hasC ? car.carrier : 0);
+          return `
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition">
+              <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  ${getCarSVG(car.id)}
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <h3 class="text-base sm:text-lg font-black text-slate-900">${car.name}</h3>
+                      <span class="text-[10px] font-bold bg-ocean-soft text-ocean-primary px-2 py-0.5 rounded-full">${car.tag}</span>
+                      <span class="text-[10px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full">★ ${car.rating}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">${car.category} • ${car.fuel} • 👤 ${car.seats} Seats • 🧳 ${car.bags} Bags • ❄️ AC</p>
+                    <p class="text-xs font-extrabold text-ocean-primary mt-1">${fare.includedKms} kms included • Round-trip from ₹${car.rtRate}/km</p>
+                  </div>
+                </div>
+
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100">
+                  <div class="text-left sm:text-right">
+                    <div class="flex items-center sm:justify-end gap-2">
+                      <span class="text-xs text-slate-400 line-through">₹${strike.toLocaleString('en-IN')}</span>
+                      <span class="text-[10px] font-extrabold bg-emerald-600 text-white px-1.5 py-0.5 rounded">${fare.offPercent}% OFF</span>
+                    </div>
+                    <div class="text-2xl font-black text-ocean-light leading-tight">₹${disp.toLocaleString('en-IN')}</div>
+                    <div class="text-[11px] text-slate-500">+ ₹${fare.taxesAndCharges.toLocaleString('en-IN')} (Taxes &amp; Charges)</div>
+                  </div>
+                  <button type="button" data-select-car="${car.id}"
+                    class="bg-cta-orange hover:bg-cta-hover active:scale-95 text-white text-xs font-black uppercase tracking-wide px-5 py-3 rounded-xl shadow-md transition">
+                    SELECT CAB
+                  </button>
+                </div>
+              </div>
+              <label class="bg-slate-50 border-t border-slate-100 px-5 py-2 flex items-center justify-between cursor-pointer text-xs font-semibold text-slate-700">
+                <span>✨ Add Luggage Carrier @ ₹${car.carrier}</span>
+                <input type="checkbox" data-carrier="${car.id}" ${hasC ? 'checked' : ''} class="w-4 h-4 accent-ocean-primary cursor-pointer"/>
+              </label>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openCheckout(carId) {
+        state.selectedCarId = carId;
+        state.paymentOption = 'partial';
+        document.getElementById('cust-phone').value = '';
+        document.getElementById('promo-input').value = state.promoCode || '';
+
+        if (state.activeTab === 'local') {
+          document.getElementById('cust-pickup').value = state.localCity;
+          document.getElementById('cust-drop').value = state.localCity;
+        } else if (state.activeTab === 'airport') {
+          const isP = state.airportMode === 'pickup';
+          document.getElementById('cust-pickup').value = isP ? state.airportName : state.airportAddress;
+          document.getElementById('cust-drop').value = isP ? state.airportAddress : state.airportName;
+        } else {
+          document.getElementById('cust-pickup').value = state.fromCity;
+          document.getElementById('cust-drop').value = state.toCity;
+        }
+
+        updateCheckoutUI();
+        setView('checkout');
+      }
+
+      function updateCheckoutUI() {
+        const car = FLEET.find(c => c.id === state.selectedCarId);
+        if (!car) return;
+        const meta = getMeta();
+        const t = computeTotals(car);
+
+        document.getElementById('chk-header-route').textContent = meta.route;
+        document.getElementById('chk-header-sub').textContent = `${meta.dt} • ${meta.type}`;
+        document.getElementById('chk-car-visual').innerHTML = getCarSVG(car.id);
+        document.getElementById('chk-car-name').textContent = car.name;
+        document.getElementById('chk-car-sub').textContent = `${car.category} • ${car.fuel} • AC`;
+        document.getElementById('chk-kms-pill').textContent = `${t.fare.includedKms} kms included`;
+        document.getElementById('chk-base-fare').textContent = `₹${(t.fare.baseFare + t.carrierFee).toLocaleString('en-IN')}`;
+        document.getElementById('chk-taxes-line').textContent = `+ ₹${t.fare.taxesAndCharges.toLocaleString('en-IN')} (Taxes & Charges)`;
+
+        document.getElementById('pay-val-partial').textContent = `₹${t.prepay25.toLocaleString('en-IN')}`;
+        document.getElementById('pay-val-full').textContent = `₹${t.prepayTotal.toLocaleString('en-IN')}`;
+
+        ['zero', 'partial', 'full'].forEach(opt => {
+          document.getElementById(`pay-opt-${opt}`).className = opt === state.paymentOption
+            ? 'rounded-xl border-2 border-ocean-light bg-ocean-soft p-2.5 text-center relative transition'
+            : 'rounded-xl border border-slate-200 bg-white p-2.5 text-center relative transition';
+        });
+
+        const sb = document.getElementById('chk-savings-banner');
+        if (t.totalSavings > 0) {
+          sb.classList.remove('hidden');
+          sb.textContent = `🎉 You saved ₹${t.totalSavings.toLocaleString('en-IN')} on this booking!`;
+        } else sb.classList.add('hidden');
+
+        document.getElementById('chk-reserve-note').textContent = state.paymentOption === 'zero'
+          ? `Book at ₹0 now, pay ₹${t.grandTotal.toLocaleString('en-IN')} to driver`
+          : state.paymentOption === 'partial'
+            ? `Pay ₹${t.partialAmt.toLocaleString('en-IN')} now via UPI, balance ₹${t.remainingAmt.toLocaleString('en-IN')} to driver`
+            : `Pay full ₹${t.grandTotal.toLocaleString('en-IN')} now — zero balance to driver`;
+
+        // Fare Breakup Modal Sync
+        document.getElementById('fb-kms-label').textContent = `${t.fare.includedKms} kms`;
+        document.getElementById('fb-base-fare').textContent = `₹${t.fare.baseFare.toLocaleString('en-IN')}`;
+        document.getElementById('fb-carrier-row').classList.toggle('hidden', !t.hasCarrier);
+        document.getElementById('fb-carrier-val').textContent = `₹${t.carrierFee}`;
+        document.getElementById('fb-driver-allow').textContent = `₹${t.fare.driverAllowance.toLocaleString('en-IN')}`;
+        document.getElementById('fb-gst').textContent = `₹${t.fare.gst.toLocaleString('en-IN')}`;
+        document.getElementById('fb-instant-row').classList.toggle('hidden', t.instantDiscount === 0);
+        document.getElementById('fb-promo-row').classList.toggle('hidden', t.promoAmt === 0);
+        document.getElementById('fb-promo-label').textContent = t.promoLabel;
+        document.getElementById('fb-promo-val').textContent = `- ₹${t.promoAmt}`;
+        document.getElementById('fb-grand-total').textContent = `₹${t.grandTotal.toLocaleString('en-IN')}`;
+        document.getElementById('fb-extra-km').textContent = `₹${car.rtRate}/km`;
+        document.getElementById('fb-extra-hr').textContent = state.activeTab === 'local' ? '₹200/hr' : '₹150/hr';
+      }
+
+      function refreshWaLink() {
+        const utr = (document.getElementById('conf-utr-input').value || '').trim();
+        const msg = utr ? `${state.lastWaMsg}\n*UPI UTR / Ref No.:* ${utr}` : state.lastWaMsg;
+        document.getElementById('btn-whatsapp-link').href = `https://wa.me/919630115035?text=${encodeURIComponent(msg)}`;
+      }
+
+      function handleConfirm() {
+        const name = (document.getElementById('cust-name').value || '').trim();
+        const phone = (document.getElementById('cust-phone').value || '').replace(/\D/g, '');
+        const pickup = (document.getElementById('cust-pickup').value || '').trim();
+        const drop = (document.getElementById('cust-drop').value || '').trim();
+
+        if (!name) { showToast('Please enter your Full Name.'); return; }
+        if (phone.length !== 10) { showToast('Please enter a valid 10-digit Mobile Number.'); return; }
+
+        const car = FLEET.find(c => c.id === state.selectedCarId);
+        const meta = getMeta();
+        const t = computeTotals(car);
+        const id = 'SFR' + Date.now().toString().slice(-6);
+        const payLabel = state.paymentOption === 'zero'
+          ? `Book at ₹0 (Pay ₹${t.grandTotal} to Driver)`
+          : state.paymentOption === 'partial'
+            ? `Pay 25% UPI (₹${t.partialAmt}) | Balance ₹${t.remainingAmt}`
+            : `Pay 100% Full UPI (₹${t.grandTotal})`;
+
+        state.bookings.unshift({ id, car: car.name, type: meta.type, route: `${pickup} → ${drop}`, dt: meta.dt, total: t.grandTotal });
+        setStore('safar_web_bookings', state.bookings);
+
+        state.lastBooking = { id, name, phone, car: car.name, kms: t.fare.includedKms, type: meta.type, pickup, drop, dt: meta.dt, total: t.grandTotal, payLabel };
+        state.lastWaMsg = [
+          '*SAFAR – Car Rentals & Taxi (Web)*',
+          '_(AKS Lifestyle & Services | AKS Empire)_',
+          '---------------------------',
+          `*Booking ID:* ${id}`,
+          `*Name:* ${name}`,
+          `*Mobile:* +91 ${phone}`,
+          `*Trip:* ${meta.type}`,
+          `*Pickup:* ${pickup}`,
+          `*Drop:* ${drop}`,
+          `*Date & Time:* ${meta.dt}`,
+          `*Vehicle:* ${car.name} (${t.fare.includedKms} kms)`,
+          `*Total Fare:* ₹${t.grandTotal}`,
+          `*Payment:* ${payLabel}`,
+        ].join('\n');
+
+        document.getElementById('conf-booking-id').textContent = `Booking ID: ${id}`;
+        document.getElementById('conf-car').textContent = car.name;
+        document.getElementById('conf-route').textContent = `${pickup} → ${drop}`;
+        document.getElementById('conf-datetime').textContent = meta.dt;
+        document.getElementById('conf-total').textContent = `₹${t.grandTotal.toLocaleString('en-IN')}`;
+        document.getElementById('conf-utr-input').value = '';
+
+        const upiBox = document.getElementById('conf-upi-box');
+        const balRow = document.getElementById('conf-balance-row');
+
+        if (state.paymentOption === 'partial' || state.paymentOption === 'full') {
+          const payNow = state.paymentOption === 'partial' ? t.partialAmt : t.grandTotal;
+          const bal = state.paymentOption === 'partial' ? t.remainingAmt : 0;
+          state.lastPayNow = payNow;
+
+          const qp = `pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${payNow}&cu=INR&tn=${encodeURIComponent('SafarBooking ' + id)}`;
+          const upiUri = `upi://pay?${qp}`;
+          state.lastQrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(upiUri)}`;
+
+          document.getElementById('conf-upi-amount').textContent = `₹${payNow.toLocaleString('en-IN')}`;
+          document.getElementById('conf-upi-qr-img').src = state.lastQrUrl;
+          document.getElementById('btn-upi-phonepe').href = `phonepe://pay?${qp}`;
+          document.getElementById('btn-upi-gpay').href = `tez://upi/pay?${qp}`;
+          document.getElementById('btn-upi-paytm').href = `paytmmp://pay?${qp}`;
+
+          balRow.classList.toggle('hidden', bal === 0);
+          document.getElementById('conf-balance-amt').textContent = `₹${bal.toLocaleString('en-IN')}`;
+          upiBox.classList.remove('hidden');
+        } else {
+          state.lastPayNow = 0;
+          upiBox.classList.add('hidden');
+          balRow.classList.remove('hidden');
+          document.getElementById('conf-balance-amt').textContent = `₹${t.grandTotal.toLocaleString('en-IN')}`;
+        }
+
+        refreshWaLink();
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      function downloadSlip() {
+        const b = state.lastBooking;
+        if (!b) return;
+        const c = document.createElement('canvas');
+        c.width = 720; c.height = 860;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f1f5f9'; ctx.fillRect(0, 0, 720, 860);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(30, 30, 660, 800);
+        ctx.fillStyle = '#005b8f'; ctx.fillRect(30, 30, 660, 145);
+        ctx.fillStyle = '#fde047'; ctx.font = 'bold 15px Inter, sans-serif'; ctx.fillText('OFFICIAL E-TICKET • SAFAR WEB', 60, 72);
+        ctx.fillStyle = '#ffffff'; ctx.font = '900 32px Inter, sans-serif'; ctx.fillText('SAFAR – Car Rentals & Taxi', 60, 114);
+        ctx.fillStyle = '#e0f2fe'; ctx.font = '600 15px Inter, sans-serif'; ctx.fillText('AKS Lifestyle & Services • AKS Empire (Rewa, M.P.)', 60, 145);
+
+        const rows = [
+          ['Booking ID', b.id], ['Passenger', b.name], ['Mobile', `+91 ${b.phone}`],
+          ['Trip Type', b.type], ['Pickup', b.pickup], ['Drop', b.drop],
+          ['Date & Time', b.dt], ['Vehicle', `${b.car} (${b.kms} kms)`], ['Payment', b.payLabel],
+        ];
+        let y = 230;
+        rows.forEach(([k, v]) => {
+          ctx.fillStyle = '#64748b'; ctx.font = '600 15px Inter, sans-serif'; ctx.fillText(k, 60, y);
+          ctx.fillStyle = '#0f172a'; ctx.font = 'bold 17px Inter, sans-serif'; ctx.fillText(String(v).slice(0, 38), 230, y);
+          y += 48;
+        });
+
+        ctx.fillStyle = '#f0f8fd'; ctx.fillRect(60, y + 10, 600, 66);
+        ctx.fillStyle = '#003e63'; ctx.font = 'bold 19px Inter, sans-serif'; ctx.fillText('TOTAL FARE', 80, y + 50);
+        ctx.fillStyle = '#f37021'; ctx.font = '900 28px Inter, sans-serif'; ctx.fillText(`₹${Number(b.total).toLocaleString('en-IN')}`, 490, y + 52);
+
+        ctx.fillStyle = '#475569'; ctx.font = '600 14px Inter, sans-serif';
+        ctx.fillText('24×7 Helpline: +91 9630115035 | Ward 09, Govindgarh, Rewa (M.P.)', 60, 795);
+
+        const a = document.createElement('a');
+        a.download = `Safar-Ticket-${b.id}.png`;
+        a.href = c.toDataURL('image/png');
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        showToast('Booking Slip downloaded!');
+      }
+
+      function renderBookingsModal() {
+        const el = document.getElementById('bookings-list');
+        el.innerHTML = state.bookings.length
+          ? state.bookings.map(b => `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3 text-xs">
+                <div class="flex justify-between font-extrabold text-slate-900">
+                  <span>${b.car} • ${b.type}</span>
+                  <span class="text-ocean-primary">₹${Number(b.total).toLocaleString('en-IN')}</span>
+                </div>
+                <p class="text-slate-600 mt-0.5">${b.route}</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">${b.dt} • ID: ${b.id}</p>
+              </div>`).join('')
+          : `<p class="text-xs text-slate-500 text-center py-6">No bookings yet. Explore cabs to book your first Safar ride!</p>`;
+      }
+
+      // =========================================================================
+      // 6. EVENT BINDINGS
+      // =========================================================================
+      function bindEvents() {
+        document.getElementById('nav-brand-home').addEventListener('click', () => setView('home'));
+
+        document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+          state.lang = state.lang === 'en' ? 'hi' : 'en';
+          setStore('safar_web_lang', state.lang);
+          applyLanguage();
+          showToast(state.lang === 'hi' ? 'भाषा हिंदी में बदल गई है' : 'Switched to English');
+        });
+
+        const openWeddingWa = () => {
+          const msg = '*SAFAR – Wedding & VIP Fleet Inquiry*\nNamaste! Mujhe Wedding / Event ke liye VIP car (Scorpio N / Innova Crysta / Verna) book karni hai.';
+          window.open(`https://wa.me/919630115035?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        };
+        document.getElementById('btn-wedding-nav').addEventListener('click', openWeddingWa);
+        document.getElementById('btn-footer-wedding').addEventListener('click', openWeddingWa);
+        document.getElementById('btn-footer-terms').addEventListener('click', () => showToast('Free cancellation till 1 hr before pickup. Toll/Parking extra as actual.'));
+
+        // My Bookings Modal
+        const bm = document.getElementById('bookings-modal');
+        document.getElementById('btn-open-bookings').addEventListener('click', () => { renderBookingsModal(); bm.classList.remove('hidden'); });
+        document.getElementById('btn-close-bookings').addEventListener('click', () => bm.classList.add('hidden'));
+        bm.addEventListener('click', e => { if (e.target === bm) bm.classList.add('hidden'); });
+
+        // Darshan Modal
+        const dm = document.getElementById('darshan-modal');
+        document.getElementById('btn-open-darshan').addEventListener('click', () => dm.classList.remove('hidden'));
+        document.getElementById('btn-close-darshan').addEventListener('click', () => dm.classList.add('hidden'));
+        dm.addEventListener('click', e => { if (e.target === dm) dm.classList.add('hidden'); });
+
+        // Booking Tabs
+        document.getElementById('booking-tabs').addEventListener('click', e => {
+          const btn = e.target.closest('[data-tab]');
+          if (btn) {
+            state.activeTab = btn.dataset.tab;
+            renderTabs();
+            renderBookingForm();
+          }
+        });
+
+        // Booking Form Inputs & Actions
+        const bf = document.getElementById('booking-form-fields');
+        bf.addEventListener('click', e => {
+          if (e.target.closest('#btn-swap')) {
+            const tmp = state.fromCity; state.fromCity = state.toCity; state.toCity = tmp;
+            renderBookingForm();
+          } else if (e.target.closest('#btn-add-stop')) {
+            if (state.stops.length < 3) { state.stops.push(''); renderBookingForm(); }
+            else showToast('Maximum 3 stops allowed.');
+          } else if (e.target.closest('[data-del-stop]')) {
+            state.stops.splice(Number(e.target.closest('[data-del-stop]').dataset.delStop), 1);
+            renderBookingForm();
+          } else if (e.target.closest('[data-air-mode]')) {
+            state.airportMode = e.target.closest('[data-air-mode]').dataset.airMode;
+            renderBookingForm();
+          }
+        });
+
+        bf.addEventListener('input', e => {
+          const id = e.target.id;
+          const v = e.target.value;
+          if (id === 'in-from' || id === 'in-to') {
+            if (id === 'in-from') state.fromCity = v; else state.toCity = v;
+            const b = document.getElementById('est-dist-badge');
+            if (b) b.textContent = `Estimated Distance: ${lookupDistance(state.fromCity, state.toCity, state.activeTab === 'roundtrip')} km`;
+          } else if (e.target.hasAttribute('data-stop-idx')) {
+            state.stops[Number(e.target.dataset.stopIdx)] = v;
+          } else if (id === 'in-local-city') {
+            state.localCity = v;
+          } else if (id === 'in-air-addr') {
+            state.airportAddress = v;
+            const ab = document.getElementById('est-air-badge');
+            if (ab) ab.textContent = `Estimated Airport Distance: ${calcAirportDist(state.airportName, state.airportAddress)} km`;
+          }
+        });
+
+        bf.addEventListener('change', e => {
+          const id = e.target.id;
+          const v = e.target.value;
+          if (id === 'in-date') state.startDate = v;
+          else if (id === 'in-ret-date') state.returnDate = v;
+          else if (id === 'in-time') state.startTime = v;
+          else if (id === 'in-local-pkg') state.localPackageId = v;
+          else if (id === 'in-airport') {
+            state.airportName = v;
+            const ab = document.getElementById('est-air-badge');
+            if (ab) ab.textContent = `Estimated Airport Distance: ${calcAirportDist(state.airportName, state.airportAddress)} km`;
+          }
+        });
+
+        document.getElementById('btn-explore-cabs').addEventListener('click', () => {
+          state.filterCategory = 'All';
+          openResults();
+        });
+
+        // Global Delegated Clicks for Services, Promos & Directory Links
+        document.body.addEventListener('click', e => {
+          const srv = e.target.closest('[data-service-tab], [data-promo-action]');
+          if (srv) {
+            state.activeTab = srv.dataset.serviceTab || srv.dataset.promoAction;
+            renderTabs(); renderBookingForm(); setView('home');
+            return;
+          }
+          const pr = e.target.closest('[data-apply-promo]');
+          if (pr) {
+            state.promoCode = pr.dataset.applyPromo;
+            showToast(`Promo code ${state.promoCode} saved for checkout!`);
+            return;
+          }
+          const qr = e.target.closest('[data-quick-route]');
+          if (qr) {
+            const [f, t, tab] = qr.dataset.quickRoute.split('|');
+            state.activeTab = tab || 'oneway';
+            state.fromCity = f; state.toCity = t;
+            state.filterCategory = 'All';
+            dm.classList.add('hidden');
+            renderTabs(); renderBookingForm(); openResults();
+            return;
+          }
+          const ql = e.target.closest('[data-quick-local]');
+          if (ql) {
+            state.activeTab = 'local'; state.localCity = ql.dataset.quickLocal;
+            state.filterCategory = 'All';
+            renderTabs(); renderBookingForm(); openResults();
+            return;
+          }
+          const qa = e.target.closest('[data-quick-airport]');
+          if (qa) {
+            state.activeTab = 'airport'; state.airportName = qa.dataset.quickAirport;
+            state.filterCategory = 'All';
+            renderTabs(); renderBookingForm(); openResults();
+            return;
+          }
+          const qf = e.target.closest('[data-quick-fleet]');
+          if (qf) {
+            state.filterCategory = qf.dataset.quickFleet;
+            openResults();
+          }
+        });
+
+        // Results View Events
+        document.getElementById('btn-results-back').addEventListener('click', () => setView('home'));
+        document.getElementById('btn-modify-booking').addEventListener('click', () => setView('home'));
+        document.getElementById('filter-pills').addEventListener('click', e => {
+          const b = e.target.closest('[data-filter]');
+          if (b) { state.filterCategory = b.dataset.filter; renderFilters(); renderFleet(); }
+        });
+        document.getElementById('fleet-list').addEventListener('click', e => {
+          const b = e.target.closest('[data-select-car]');
+          if (b) openCheckout(b.dataset.selectCar);
+        });
+        document.getElementById('fleet-list').addEventListener('change', e => {
+          const cb = e.target.closest('[data-carrier]');
+          if (cb) { state.carrierSelected[cb.dataset.carrier] = cb.checked; renderFleet(); }
+        });
+
+        // Checkout Events
+        document.getElementById('btn-checkout-back').addEventListener('click', () => setView('results'));
+        document.getElementById('btn-apply-promo').addEventListener('click', () => {
+          const code = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+          if (code === 'SAFAR10' || code === 'AKS100') {
+            state.promoCode = code; updateCheckoutUI(); showToast(`Code ${code} applied!`);
+          } else {
+            state.promoCode = ''; updateCheckoutUI(); showToast('Invalid code. Try SAFAR10 or AKS100.');
+          }
+        });
+        document.getElementById('view-checkout').addEventListener('click', e => {
+          const po = e.target.closest('[data-pay-opt]');
+          if (po) { state.paymentOption = po.dataset.payOpt; updateCheckoutUI(); }
+        });
+
+        const fbm = document.getElementById('fare-breakup-modal');
+        document.getElementById('btn-open-breakup').addEventListener('click', () => fbm.classList.remove('hidden'));
+        document.getElementById('btn-close-breakup').addEventListener('click', () => fbm.classList.add('hidden'));
+        fbm.addEventListener('click', e => { if (e.target === fbm) fbm.classList.add('hidden'); });
+
+        document.getElementById('btn-confirm-booking').addEventListener('click', handleConfirm);
+
+        // Confirmation & UPI Actions
+        document.getElementById('btn-copy-upi').addEventListener('click', () => copyTextSafe(UPI_ID, `UPI ID copied: ${UPI_ID}`));
+        document.getElementById('btn-copy-amt').addEventListener('click', () => copyTextSafe(String(state.lastPayNow), `Amount copied: ₹${state.lastPayNow}`));
+        document.getElementById('btn-save-qr').addEventListener('click', () => {
+          if (state.lastQrUrl) {
+            window.open(state.lastQrUrl, '_blank', 'noopener');
+            showToast('QR opened! Long-press to save to Gallery.');
+          }
+        });
+        document.getElementById('conf-utr-input').addEventListener('input', refreshWaLink);
+        document.getElementById('btn-download-slip').addEventListener('click', downloadSlip);
+        document.getElementById('btn-close-confirm').addEventListener('click', () => {
+          document.getElementById('confirm-modal').classList.add('hidden');
+          setView('home');
+        });
+      }
+
+      // =========================================================================
+      // 7. INITIALIZE
+      // =========================================================================
+      function init() {
+        bindEvents();
+        applyLanguage();
+        renderTabs();
+        renderBookingForm();
+        setView('home');
+      }
+
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</body>
+</html>
